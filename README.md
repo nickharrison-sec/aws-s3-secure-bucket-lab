@@ -38,9 +38,6 @@ This lab shows how to harden S3 against those risks.
 |
 [Access Logs] ---> [Separate S3 Log Bucket]
 
-yaml
-Copy code
-
 ---
 
 ## 🚀 Step-by-Step Implementation
@@ -96,7 +93,6 @@ Created IAM user: s3-data-reader
 Attached custom policy:
 
 json
-Copy code
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -135,7 +131,6 @@ Tried opening the object URL in a browser:
 Expected response:
 
 php-template
-Copy code
 <Code>AccessDenied</Code>
 <Message>Access Denied</Message>
 Result: Bucket is not public — correct behavior.
@@ -146,12 +141,10 @@ Using AWS CLI:
 List objects:
 
 bash
-Copy code
 aws s3 ls s3://nick-secure-bucket-lab --profile s3reader
 Attempt unauthorized delete:
 
 bash
-Copy code
 aws s3 rm s3://nick-secure-bucket-lab/hello-world.txt --profile s3reader
 Expected: AccessDenied
 
